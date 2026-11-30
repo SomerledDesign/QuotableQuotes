@@ -4,16 +4,16 @@
 Swift Package Manager Mode
 
 ## Current Milestone
-Release v1.0.1 packaging and publication
+Release v1.0.2 packaging and publication
 
 ### Phase
 1. Goal  
-Ship Quoteable Quotes `.saver` v1.0.1:
+Ship Quoteable Quotes `.saver` v1.0.2:
 - validate the current Swift/macOS baseline
-- build and package the v1.0.1 `.saver` bundle
-- document Kevin Samuels/proposed-font changes in release notes
+- build and package the v1.0.2 `.saver` bundle
+- document the bundled-resource lookup fix, `dist/` creation fix, and GPL-3.0-or-later LICENSE in release notes
 - commit the release-ready workspace
-- push the new commit and release upstream
+- push the new commit, tag, and GitHub release upstream
 
 2. Constraints  
 - Keep project buildable at all times.  
@@ -26,7 +26,7 @@ Ship Quoteable Quotes `.saver` v1.0.1:
 - `README.md`
 - `SaverBundle/Info.plist`
 - `docs/wiki/Installation.md`
-- `docs/releases/v1.0.1.md`
+- `docs/releases/v1.0.2.md`
 - `handoff.md`
 
 4. Build/Test Command  
@@ -237,6 +237,19 @@ Ship Quoteable Quotes `.saver` v1.0.1:
   - Applied the switch row to the standalone options dialog, shared XIB-backed saver options sheet, and hand-built saver fallback sheet.
   - Proposed font label now refreshes when bundled theme, custom XML, or bundled-source selection changes.
   - Rebuilt and installed `~/Library/Screen Savers/QuoteableQuotes.saver`, then terminated the stale `legacyScreenSaver` preview process so macOS reloads the updated bundle.
+- Bundled resources path fix:
+  - Package.swift `.copy("Resources")` kept a Resources folder, so Bundle.module lookups missed quote XML, backgrounds, and the options nib.
+  - Added BundledResources.url(forResource:withExtension:subdirectory:) and used it for quotes, images, and the nib.
+  - DisplayOptionsViewController now loads the nib from its URL, with the programmatic layout as fallback.
+- build-saver.sh dist/ fix:
+  - Create `dist/` before copying the bundle so a fresh clone no longer fails at the final `cp -R`.
+- License:
+  - Added the full GPL-3.0 text as `LICENSE` and a License section with the SPDX identifier to the README.
+- Release v1.0.2 prep:
+  - Bumped `.saver` `CFBundleShortVersionString` to `1.0.2` and `CFBundleVersion` to `2`.
+  - Added `docs/releases/v1.0.2.md` covering the resource-path fix, `dist/` creation fix, and LICENSE.
+  - Updated install documentation and README release-note pointer for v1.0.2.
+  - Built `dist/QuoteableQuotes.saver` and generated `dist/QuoteableQuotes-v1.0.2.saver.zip`.
 - Release v1.0.1 prep:
   - Bumped `.saver` `CFBundleShortVersionString` to `1.0.1`.
   - Added `docs/releases/v1.0.1.md` with Kevin Samuels, saver-loading, and proposed-font switch changes.
@@ -274,7 +287,7 @@ Ship Quoteable Quotes `.saver` v1.0.1:
 - Last successful build command: `swift build -c release`
 - Last successful test command: `swift test`
 - Last successful saver build command: `scripts/build-saver.sh`
-- Last successful release zip command: `ditto -c -k --keepParent dist/QuoteableQuotes.saver dist/QuoteableQuotes-v1.0.1.saver.zip`
+- Last successful release zip command: `ditto -c -k --keepParent dist/QuoteableQuotes.saver dist/QuoteableQuotes-v1.0.2.saver.zip`
 
 ## Outstanding Blockers
 - No code blockers for current baseline.

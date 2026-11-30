@@ -4,14 +4,11 @@ A macOS quote screen saver (`QuoteableQuotes.saver`) with a standalone preview a
 Swift Package Manager. The repository is `QuotableQuotes`; the Swift package and the preview app
 are named `ScreenSaver`.
 
-## What's New in v1.0.1
+## What's New in v1.0.2
 
-- Added a bundled Kevin Samuels quote library with 200 paraphrased thematic entries.
-- Fixed `.saver` quote loading for the Kevin Samuels theme, including saved theme aliases and the prior `kevin-samauels` misspelling.
-- Added a persisted `Use Proposed Font?` setting for XML `<font>` suggestions.
-- Replaced the proposed-font checkbox-style control with a real switch, left-justified label, and grey proposed-font name.
-- Shows the active proposed font beside the switch, such as `Avenir Next Condensed` for the Kevin Samuels pack.
-- Improved font resolution so XML font suggestions can match both exact font names and installed font families.
+- Fixed bundled quote libraries, background images, and the options nib so they are found inside the copied `Resources` folder used by the Swift package.
+- Updated `build-saver.sh` to create `dist/` before copying the bundle, so a fresh clone no longer fails at the final copy.
+- Added the GPL-3.0-or-later `LICENSE` file.
 
 ## Prerequisites
 - macOS
@@ -141,7 +138,7 @@ swift test
 
 Latest GitHub release: https://github.com/SomerledDesign/QuotableQuotes/releases/latest
 
-The checked-in v1.0.1 release notes source is [docs/releases/v1.0.1.md](docs/releases/v1.0.1.md).
+The checked-in v1.0.2 release notes source is [docs/releases/v1.0.2.md](docs/releases/v1.0.2.md).
 
 ## License
 
